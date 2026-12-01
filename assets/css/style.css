@@ -1,0 +1,462 @@
+/*------------------------------------------------------------------------------- GENERAL & DESIGN TOKENS: */
+
+:root {
+    /* Markenfarben abgeleitet aus dem Ringlstetter-Logo */
+    --brand-blue: #0F2A96;
+    --brand-blue-dark: #0A1D6B;
+    --brand-navy: #08153E;
+    --brand-red: #D92027;
+    --brand-red-dark: #B5181E;
+
+    /* Neutrale Töne & Flächen */
+    --white: #FFFFFF;
+    --surface-light: #F4F7FB;
+    --surface-border: #DCE3EE;
+    --text-dark: #111827;
+    --text-muted: #4B5563;
+    --text-on-dark: #F8FAFC;
+    --text-on-dark-muted: rgba(248, 250, 252, 0.78);
+
+    /* Typografie (System-Font-Stack – 100 % DSGVO-konform, kein externes Font-CDN) */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Fluide Schriftgrößen (nach Best Practice von website-magali) */
+    --fs-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+    --fs-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.45rem);
+    --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+    --fs-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+    --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+
+    /* Layout & Radien */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-pill: 50px;
+    --shadow-sm: 0 2px 10px rgba(8, 21, 62, 0.06);
+    --shadow-md: 0 10px 30px rgba(8, 21, 62, 0.09);
+    --shadow-lg: 0 18px 45px rgba(8, 21, 62, 0.14);
+    --nav-offset: 88px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    color: var(--text-dark);
+    background-color: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
+
+section {
+    padding: 90px 0;
+    scroll-margin-top: var(--nav-offset);
+}
+
+/* Skip-Link für Barrierefreiheit */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    background: var(--brand-blue);
+    color: var(--white);
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    color: var(--white);
+    outline: 3px solid var(--brand-red);
+    outline-offset: 2px;
+}
+
+/*------------------------------------------------------------------------------- TYPOGRAPHY: */
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+h1, .h1 { font-size: var(--fs-h1); }
+h2, .h2 { font-size: var(--fs-h2); }
+h3, .h3 { font-size: var(--fs-h3); }
+h4, .h4 { font-size: var(--fs-h4); }
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(15, 42, 150, 0.09);
+    color: var(--brand-blue);
+    margin-bottom: 1rem;
+}
+
+.section-badge--light {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.section-badge--red {
+    background-color: rgba(217, 32, 39, 0.12);
+    color: var(--brand-red);
+}
+
+.section-lead {
+    color: var(--text-muted);
+    max-width: 660px;
+}
+
+/*------------------------------------------------------------------------------- BUTTON SYSTEM: */
+
+.btn {
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    padding: 0.72rem 1.65rem;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--brand-red);
+    outline-offset: 2px;
+}
+
+.btn-brand-red {
+    background-color: var(--brand-red);
+    border: 2px solid var(--brand-red);
+    color: var(--white);
+}
+
+.btn-brand-red:hover,
+.btn-brand-red:focus {
+    background-color: var(--brand-red-dark);
+    border-color: var(--brand-red-dark);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(217, 32, 39, 0.28);
+}
+
+.btn-brand-blue {
+    background-color: var(--brand-blue);
+    border: 2px solid var(--brand-blue);
+    color: var(--white);
+}
+
+.btn-brand-blue:hover,
+.btn-brand-blue:focus {
+    background-color: var(--brand-blue-dark);
+    border-color: var(--brand-blue-dark);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15, 42, 150, 0.25);
+}
+
+.btn-brand-outline-white {
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    color: var(--white);
+}
+
+.btn-brand-outline-white:hover,
+.btn-brand-outline-white:focus {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--brand-navy);
+}
+
+.btn-brand-outline-blue {
+    background-color: transparent;
+    border: 2px solid var(--brand-blue);
+    color: var(--brand-blue);
+}
+
+.btn-brand-outline-blue:hover,
+.btn-brand-outline-blue:focus {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: var(--white);
+}
+
+/*------------------------------------------------------------------------------- TOP EMERGENCY BAR & NAVBAR: */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--surface-border);
+    transition: box-shadow 0.25s ease;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 8px 28px rgba(8, 21, 62, 0.1);
+}
+
+.top-utility-bar {
+    background-color: var(--brand-navy);
+    color: var(--text-on-dark);
+    font-size: 0.85rem;
+    padding: 0.42rem 0;
+}
+
+.top-utility-bar a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.top-utility-bar a:hover {
+    text-decoration: underline;
+}
+
+.emergency-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #FF4D4F;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.navbar {
+    background-color: var(--white);
+    padding: 0.65rem 0;
+}
+
+.navbar-brand img {
+    height: 52px;
+    width: auto;
+    display: block;
+}
+
+.navbar .nav-link {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--brand-blue);
+    background-color: rgba(15, 42, 150, 0.06);
+}
+
+.navbar-toggler {
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.6rem;
+    color: var(--brand-navy);
+    box-shadow: none !important;
+}
+
+.navbar-call-btn {
+    padding: 0.58rem 1.25rem;
+    font-size: 0.94rem;
+    white-space: nowrap;
+}
+
+/*------------------------------------------------------------------------------- FOOTER: */
+
+.site-footer {
+    background-color: var(--brand-navy);
+    color: var(--text-on-dark-muted);
+    padding: 72px 0 36px 0;
+    border-top: 4px solid var(--brand-red);
+}
+
+.site-footer a {
+    color: var(--text-on-dark-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: var(--white);
+}
+
+.footer-logo-box {
+    display: inline-block;
+    background-color: var(--white);
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.15rem;
+}
+
+.footer-logo-box img {
+    height: 46px;
+    width: auto;
+    display: block;
+}
+
+.footer-shk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.9rem;
+}
+
+.footer-shk-badge img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background-color: var(--white);
+    border-radius: 6px;
+    padding: 3px;
+    flex-shrink: 0;
+}
+
+.site-footer-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 1.1rem;
+}
+
+.site-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer-list li {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+}
+
+.site-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 48px;
+    padding-top: 24px;
+    font-size: 0.88rem;
+}
+
+/*------------------------------------------------------------------------------- LEGAL PAGES (IMPRESSUM & DATENSCHUTZ): */
+
+.legal-hero {
+    background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue-dark) 100%);
+    color: var(--white);
+    padding: 64px 0 54px;
+}
+
+.legal-section {
+    padding: 64px 0 90px;
+    background-color: var(--white);
+}
+
+.legal-container {
+    max-width: 860px;
+}
+
+.legal-content h2 {
+    font-size: var(--fs-h3);
+    color: var(--brand-navy);
+    margin-top: 2.4rem;
+    margin-bottom: 0.9rem;
+}
+
+.legal-content h3 {
+    font-size: var(--fs-h4);
+    color: var(--brand-blue);
+    margin-top: 1.65rem;
+    margin-bottom: 0.65rem;
+}
+
+.legal-content p,
+.legal-content li {
+    color: var(--text-muted);
+    line-height: 1.78;
+}
+
+.legal-content a {
+    color: var(--brand-blue);
+    font-weight: 600;
+}
+
+.legal-card {
+    background-color: var(--surface-light);
+    border: 1px solid var(--surface-border);
+    border-left: 4px solid var(--brand-blue);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem;
+    margin: 1.25rem 0;
+}
+
+.legal-card h2,
+.legal-card h3 {
+    margin-top: 0;
+}
+
+.legal-card p:last-child {
+    margin-bottom: 0;
+}
+
+/*------------------------------------------------------------------------------- RESPONSIVE ADJUSTMENTS: */
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        padding-top: 0.85rem;
+        padding-bottom: 0.5rem;
+        border-top: 1px solid var(--surface-border);
+        margin-top: 0.65rem;
+    }
+    .navbar-brand img {
+        height: 44px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    section {
+        padding: 64px 0;
+    }
+    .site-footer {
+        padding: 56px 0 32px 0;
+    }
+    .btn {
+        padding: 0.7rem 1.35rem;
+    }
+}
